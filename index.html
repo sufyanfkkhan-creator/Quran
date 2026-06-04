@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran & Science Study Circle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --night: #0b1120;
+    --deep: #111c35;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a8;
+    --teal: #4aacb0;
+    --teal-dim: #2d7a7d;
+    --cream: #f5f0e8;
+    --muted: #7a8ba0;
+    --star: #ffffff;
+  }
+
+  body {
+    background: var(--night);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Jost', sans-serif;
+    padding: 32px 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--deep);
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,169,110,0.15);
+    animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Starfield header ── */
+  .header {
+    position: relative;
+    height: 200px;
+    background: radial-gradient(ellipse at 50% 120%, #1a3a5c 0%, #0b1120 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: var(--base, 0.3); transform: scale(1); }
+    50%       { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* Crescent moon */
+  .moon-wrap {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+    animation: moonGlow 4s ease-in-out infinite;
+  }
+
+  @keyframes moonGlow {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(201,169,110,0.5)); }
+    50%       { filter: drop-shadow(0 0 24px rgba(201,169,110,0.9)); }
+  }
+
+  .moon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: relative;
+  }
+
+  .moon::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 14px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #10192e;
+  }
+
+  /* Thin gold arc line */
+  .arc {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.5;
+  }
+
+  /* ── Body ── */
+  .body {
+    padding: 36px 36px 28px;
+  }
+
+  .salaam {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--teal);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    animation: fadeUp 0.9s 0.15s both;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 6vw, 34px);
+    color: var(--gold-light);
+    line-height: 1.15;
+    margin-bottom: 6px;
+    animation: fadeUp 0.9s 0.2s both;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.9s 0.25s both;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+    margin-bottom: 24px;
+    opacity: 0.25;
+    animation: fadeUp 0.9s 0.3s both;
+  }
+
+  .description {
+    font-size: 14.5px;
+    font-weight: 300;
+    color: #b0bfd0;
+    line-height: 1.8;
+    margin-bottom: 28px;
+    animation: fadeUp 0.9s 0.35s both;
+  }
+
+  /* Perks */
+  .perks {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.9s 0.4s both;
+  }
+
+  .perk {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: #c0d0e0;
+  }
+
+  .perk-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--teal);
+  }
+
+  /* Schedule strip */
+  .schedule {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: rgba(201,169,110,0.12);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 28px;
+    animation: fadeUp 0.9s 0.45s both;
+  }
+
+  .sched-item {
+    background: rgba(17,28,53,0.95);
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .sched-icon {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .sched-label {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .sched-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold-light);
+  }
+
+  /* CTA */
+  .cta-wrap {
+    animation: fadeUp 0.9s 0.5s both;
+  }
+
+  .cta {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    text-align: center;
+    background: linear-gradient(135deg, #1e4060 0%, #162d48 100%);
+    border: 1px solid rgba(74,172,176,0.35);
+    border-radius: 12px;
+    color: var(--teal);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
+    margin-bottom: 12px;
+  }
+
+  .cta:hover {
+    background: linear-gradient(135deg, #254e78 0%, #1d3a5c 100%);
+    border-color: var(--teal);
+    color: var(--gold-light);
+    box-shadow: 0 0 24px rgba(74,172,176,0.2);
+  }
+
+  .kickoff {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .kickoff span {
+    color: var(--gold);
+  }
+
+  /* Footer */
+  .footer {
+    padding: 16px 36px 24px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(120,140,165,0.5);
+    letter-spacing: 0.08em;
+    border-top: 1px solid rgba(201,169,110,0.08);
+  }
+
+  .footer em {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: rgba(201,169,110,0.4);
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Starfield Header -->
+  <div class="header">
+    <div class="stars" id="stars"></div>
+    <div class="moon-wrap">
+      <div class="moon"></div>
+    </div>
+    <div style="font-size:11px;letter-spacing:0.2em;color:rgba(201,169,110,0.6);text-transform:uppercase;font-weight:300;">A Weekly Gathering</div>
+    <div class="arc"></div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <p class="salaam">Assalamu Alaikum 🤍</p>
+
+    <h1>Quran Through a<br>Fresh Lens</h1>
+    <p class="subtitle">Science · Reflection · Open Questions</p>
+
+    <div class="divider"></div>
+
+    <p class="description">
+      A weekly study circle exploring the Quran through perspectives we've never had before, including what modern science is helping us understand. There are still open questions we'll sit with together. Not recitation, not translation, not Tafseer. Just genuine curiosity, in English, with each other.
+    </p>
+
+    <div class="perks">
+      <div class="perk"><div class="perk-dot"></div><span>All in English &mdash; fully accessible</span></div>
+      <div class="perk"><div class="perk-dot"></div><span>No quizzes. No assignments. Zero homework.</span></div>
+      <div class="perk"><div class="perk-dot"></div><span>Just show up and enjoy it</span></div>
+      <div class="perk"><div class="perk-dot"></div><span>Everyone is welcome</span></div>
+    </div>
+
+    <div class="schedule">
+      <div class="sched-item">
+        <span class="sched-icon">📅</span>
+        <span class="sched-label">Day</span>
+        <span class="sched-value">Sundays</span>
+      </div>
+      <div class="sched-item">
+        <span class="sched-icon">⏰</span>
+        <span class="sched-label">Time</span>
+        <span class="sched-value">2–3 PM</span>
+      </div>
+      <div class="sched-item">
+        <span class="sched-icon">🗓</span>
+        <span class="sched-label">Duration</span>
+        <span class="sched-value">10–12 wks</span>
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <a class="cta" href="https://teams.live.com/meet/9364796481292?p=M5iKpEdazzdyRcJD3x" target="_blank">
+        → Join on Microsoft Teams
+      </a>
+      <p class="kickoff">Kickoff session &mdash; <span>Sunday, June 7</span> &mdash; details shared at first session</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <em>Inshallah</em> &nbsp;·&nbsp; Hope to see you all there
+  </div>
+
+</div>
+
+<script>
+  // Generate stars
+  const container = document.getElementById('stars');
+  const count = 80;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2 + 0.5;
+    const delay = (Math.random() * 4).toFixed(2);
+    const dur   = (Math.random() * 3 + 2).toFixed(2);
+    const base  = (Math.random() * 0.4 + 0.1).toFixed(2);
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%;
+      left:${Math.random()*100}%;
+      --d:${dur}s; --delay:${delay}s; --base:${base};
+    `;
+    container.appendChild(s);
+  }
+</script>
+
+</body>
+</html>
